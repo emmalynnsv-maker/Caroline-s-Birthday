@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 21st Birthday Caroline 🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red:       #c0161e;
+    --deep-red:  #8b0000;
+    --gold:      #c9a84c;
+    --gold-lt:   #f0d080;
+    --cream:     #fffdf7;
+    --off-white: #f8f4ec;
+    --dark:      #1a0a00;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+ body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: url("leopard.jpg") center/cover no-repeat fixed;
+
+  font-family: 'Cormorant Garamond', serif;
+
+  overflow: hidden;
+  position: relative;
+  background-color: #c8a96e;
+}
+
+  /* ══ LEOPARD PRINT BACKGROUND (CSS only) ══ */
+  .leopard-bg {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    overflow: hidden;
+  }
+  /* Each leopard spot = a set of stacked divs */
+  .lspot {
+    position: absolute;
+    border-radius: 50%;
+    background: #5c3800;
+  }
+  .lspot-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 5px solid #3a2000;
+    background: transparent;
+  }
+
+  /* ── SCENE WRAPPER ── */
+  #app {
+  position: relative;
+  z-index: 1;
+  width: min(98vw, 1100px);
+}
+
+  .scene { display: none; animation: fadeIn .7s ease; }
+  .scene.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+  /* ══════════════════════════════════
+     SCENE 1 — COVER
+  ══════════════════════════════════ */
+  #scene-cover { text-align: center; cursor: pointer; }
+
+  .card-cover-box {
+    background: linear-gradient(160deg, #fffdf5 0%, #f8f0d8 60%, #f0e4c0 100%);
+    border: 2px solid var(--gold);
+    border-radius: 4px;
+    padding: 60px 40px 50px;
+    box-shadow:
+      0 0 0 6px rgba(201,168,76,.18),
+      0 0 0 9px var(--gold),
+      0 28px 80px rgba(0,0,0,.5);
+    position: relative;
+    overflow: hidden;
+    transition: transform .35s, box-shadow .35s;
+  }
+  .card-cover-box:hover {
+    transform: translateY(-5px) scale(1.01);
+    box-shadow: 0 0 0 6px rgba(201,168,76,.28), 0 0 0 9px var(--gold), 0 40px 100px rgba(0,0,0,.6);
+  }
+  .card-cover-box::before {
+    content: ''; position: absolute; inset: 16px;
+    border: 1px solid rgba(201,168,76,.45); border-radius: 2px;
+    pointer-events: none;
+  }
+
+  .cover-corner { position: absolute; font-size: 1.1rem; color: var(--gold); opacity: .75; }
+  .cover-corner.tl { top: 22px; left: 24px; }
+  .cover-corner.tr { top: 22px; right: 24px; }
+  .cover-corner.br { bottom: 22px; right: 24px; }
+  .cover-corner.bl { bottom: 22px; left: 24px; }
+
+  .cover-rule {
+    width: 70px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 0 auto 18px;
+  }
+  .cover-to {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: .75rem; letter-spacing: .28em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 10px;
+  }
+  .cover-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(3.2rem, 10vw, 5.4rem);
+    color: var(--red);
+    line-height: 1.05;
+    text-shadow: 2px 3px 0 rgba(139,0,0,.2), 0 0 30px rgba(192,22,30,.12);
+    animation: redPulse 3s ease-in-out infinite;
+  }
+  @keyframes redPulse {
+    0%,100% { text-shadow: 2px 3px 0 rgba(139,0,0,.2), 0 0 20px rgba(192,22,30,.1); }
+    50%     { text-shadow: 2px 3px 0 rgba(139,0,0,.3), 0 0 45px rgba(192,22,30,.35); }
+  }
+  .cover-name {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(2.5rem, 8vw, 3.9rem);
+    color: var(--deep-red);
+    margin-top: -6px;
+  }
+  .cover-emojis { font-size: 1.7rem; margin: 18px 0 4px; letter-spacing: .45em; }
+  .cover-rule2 {
+    width: 130px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 16px auto;
+  }
+  .cover-hint {
+    font-size: .65rem; letter-spacing: .22em; text-transform: uppercase;
+    color: var(--gold); animation: blink 2s ease-in-out infinite;
+    font-family: 'Cormorant Garamond', serif;
+  }
+  @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: .2; } }
+
+  /* ══════════════════════════════════
+     SCENE 2 — CAKE
+  ══════════════════════════════════ */
+  #scene-cake { text-align: center; }
+
+  .cake-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(2.2rem, 7vw, 3.4rem);
+    color: var(--red);
+    text-shadow: 1px 2px 0 rgba(139,0,0,.22);
+    margin-bottom: 4px;
+  }
+  .cake-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: .8rem; letter-spacing: .22em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 28px;
+  }
+
+  .cake-wrap { position: relative; display: inline-block; }
+
+  /* ── CLASSY WHITE + GOLD + RED CAKE ── */
+  .cake { position: relative; width: 280px; margin: 0 auto; }
+
+  .cake-tier {
+    position: relative;
+    background: linear-gradient(180deg, #ffffff 0%, #f8f4ec 55%, #ede4cc 100%);
+    margin: 0 auto;
+    border-left: 2px solid var(--gold);
+    border-right: 2px solid var(--gold);
+  }
+  .tier-3 { width: 280px; height: 76px; border-radius: 0 0 6px 6px; }
+  .tier-2 { width: 212px; height: 64px; }
+  .tier-1 { width: 148px; height: 54px; border-radius: 4px 4px 0 0; }
+
+  .tier-top-bar {
+    position: absolute; top: 0; left: -2px; right: -2px; height: 5px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-lt) 50%, var(--gold));
+  }
+  .tier-ribbon {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 14px;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--red) 0 12px, var(--gold) 12px 16px,
+      var(--red) 16px 28px, var(--gold) 28px 32px
+    );
+  }
+  .tier-dots { display: flex; gap: 10px; justify-content: center; padding: 12px 0 0; }
+  .tier-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--gold); box-shadow: 0 0 4px rgba(201,168,76,.6);
+  }
+  .tier-dot:nth-child(even) { background: var(--red); box-shadow: 0 0 4px rgba(192,22,30,.5); }
+  .tier-shadow {
+    position: absolute; bottom: -4px; left: 6px; right: 6px; height: 4px;
+    background: rgba(0,0,0,.14); filter: blur(3px); border-radius: 50%;
+  }
+
+  .cake-plate {
+    width: 316px; height: 18px; margin: 0 auto;
+    background: linear-gradient(180deg, var(--gold-lt), var(--gold), #9a7020);
+    border-radius: 50%;
+    box-shadow: 0 6px 18px rgba(0,0,0,.38);
+  }
+
+  /* ── "21" CANDLES ── */
+  .candles-wrap {
+    position: absolute;
+    top: -88px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: flex-end;
+    gap: 14px;
+  }
+  .digit-group {
+    display: grid;
+    grid-template-columns: repeat(3, 14px);
+    grid-template-rows: repeat(5, 18px);
+    gap: 2px;
+  }
+  .candle-slot { width: 14px; height: 18px; }
+  .candle {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column; align-items: center;
+    position: relative;
+  }
+  .candle-body {
+    width: 8px; height: 14px;
+    border-radius: 2px 2px 1px 1px;
+    background: linear-gradient(180deg, #fffce8 0%, #f5e080 35%, var(--gold) 70%, #9a7020 100%);
+    box-shadow: inset -1px 0 3px rgba(0,0,0,.15), 0 1px 3px rgba(0,0,0,.25);
+    position: relative; flex-shrink: 0;
+  }
+  .candle-body::after {
+    content: '';
+    position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+    width: 2px; height: 100%;
+    background: linear-gradient(180deg, rgba(255,255,200,.9), rgba(201,168,76,.2));
+    border-radius: 1px;
+  }
+  .candle-wick {
+    width: 1.5px; height: 5px;
+    background: #2a1a00; border-radius: 1px; flex-shrink: 0;
+  }
+  .flame {
+    width: 9px; height: 15px;
+    background: radial-gradient(ellipse at 50% 85%, #fff 0%, #ffe55c 35%, #ffaa00 65%, #ff4800 90%, transparent 100%);
+    border-radius: 50% 50% 30% 30%;
+    position: absolute; top: -19px; left: 50%; transform: translateX(-50%);
+    filter: drop-shadow(0 0 5px rgba(255,160,0,.9)) drop-shadow(0 0 2px rgba(255,240,80,.7));
+    animation: flicker .55s ease-in-out infinite alternate;
+    transform-origin: bottom center;
+  }
+  @keyframes flicker {
+    from { transform: translateX(-50%) scaleX(1)   scaleY(1)    rotate(-4deg); }
+    to   { transform: translateX(-50%) scaleX(.82) scaleY(1.16) rotate(4deg); }
+  }
+  .flame.out { display: none; }
+  .smoke {
+    display: none; width: 3px; height: 16px;
+    background: linear-gradient(180deg, transparent, rgba(180,180,180,.5), transparent);
+    border-radius: 2px; position: absolute; top: -34px;
+    left: 50%; transform: translateX(-50%);
+    animation: smokeRise 1.4s ease-out forwards;
+  }
+  .smoke.show { display: block; }
+  @keyframes smokeRise {
+    from { opacity: 1; transform: translateX(-50%) translateY(0); }
+    to   { opacity: 0; transform: translateX(-50%) translateY(-20px) scaleY(1.6); }
+  }
+
+  .blow-btn {
+    margin-top: 30px;
+    background: linear-gradient(135deg, var(--red), var(--deep-red));
+    color: var(--gold-lt);
+    border: 1px solid var(--gold);
+    padding: 14px 44px; border-radius: 2px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem; letter-spacing: .2em; text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 6px 22px rgba(139,0,0,.45), inset 0 1px 0 rgba(255,220,100,.2);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .blow-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(139,0,0,.55); }
+  .blow-btn:disabled { opacity: .4; cursor: default; transform: none; }
+
+  .confetti-piece {
+    position: fixed; width: 7px; height: 7px;
+    border-radius: 2px; pointer-events: none;
+    animation: confettiFall 2.5s ease-in forwards; z-index: 999;
+  }
+  @keyframes confettiFall {
+    0%   { transform: translate(0,0) rotate(0deg); opacity: 1; }
+    100% { transform: translate(var(--dx), var(--dy)) rotate(720deg); opacity: 0; }
+  }
+
+  /* ══════════════════════════════════
+     SCENE 3 — HEART COLLAGE
+  ══════════════════════════════════ */
+  #scene-collage { text-align: center; padding-bottom: 20px; }
+
+  .collage-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(2rem, 6vw, 2.9rem);
+    color: var(--red); text-shadow: 1px 1px 0 rgba(139,0,0,.2);
+    margin-bottom: 2px;
+  }
+  .collage-sub {
+    font-size: .7rem; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 14px;
+    font-family: 'Cormorant Garamond', serif;
+  }
+  .heart-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 130px);
+  gap: 16px;
+  justify-content: center;
+  margin: 40px auto;
+}
+  
+  .heart-cell {
+  width: 130px;
+  height: 130px;
+  perspective: 1000px;
+}
+  .heart-cell.empty { visibility: hidden; }
+ .flip-card {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform .6s ease;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.flip-card.flipped {
+  transform: rotateY(180deg);
+}
+.card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 6px;
+  overflow: hidden;
+}
+  .card-front {
+    background: var(--off-white);
+    border: 2px solid rgba(201, 168, 76, 0.6);
+box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    position: relative;
+  }
+  .card-front img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .card-front .photo-placeholder {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #f8f4ec, #ede4cc);
+    font-size: 1.1rem; color: var(--gold);
+  }
+  .card-front .photo-num {
+    position: absolute; bottom: 2px; right: 3px;
+    font-size: .5rem; font-family: 'Playfair Display', serif; font-weight: 700;
+    color: white; background: rgba(139,0,0,.78);
+    border-radius: 50%; width: 15px; height: 15px;
+    display: flex; align-items: center; justify-content: center;
+    backdrop-filter: blur(2px);
+  }
+  .card-back {
+    background: linear-gradient(135deg, var(--deep-red), var(--red));
+    transform: rotateY(180deg);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 5px; text-align: center;
+    border: 1px solid rgba(201,168,76,.5);
+  }
+  .card-back .reason-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: .58rem; color: var(--gold-lt);
+    letter-spacing: .1em; text-transform: uppercase; margin-bottom: 2px;
+  }
+  .card-back .reason-text {
+    font-size: .55rem; color: white; line-height: 1.3;
+    font-family: 'Cormorant Garamond', serif;
+  }
+  .collage-hint {
+    font-size: .68rem; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 12px;
+    animation: blink 2.2s ease-in-out infinite;
+    font-family: 'Cormorant Garamond', serif;
+  }
+  .back-btn {
+    background: transparent; border: 1px solid var(--gold); color: var(--gold);
+    padding: 10px 28px; border-radius: 2px;
+    font-size: .75rem; letter-spacing: .15em; text-transform: uppercase;
+    cursor: pointer; font-family: 'Cormorant Garamond', serif;
+    transition: background .2s, color .2s;
+  }
+  .back-btn:hover { background: var(--gold); color: var(--dark); }
+</style>
+</head>
+<body>
+
+<!-- ══ LEOPARD PRINT BACKGROUND ══ -->
+
+
+<div id="app">
+
+  <!-- ── SCENE 1: COVER ── -->
+  <div id="scene-cover" class="scene active" onclick="openCard()">
+    <div class="card-cover-box">
+      <span class="cover-corner tl">✦</span>
+      <span class="cover-corner tr">✦</span>
+      <span class="cover-corner br">✦</span>
+      <span class="cover-corner bl">✦</span>
+      <div class="cover-rule"></div>
+     
+      <div class="cover-title">Happy Birthday</div>
+      <div class="cover-name">Caroline</div>
+      <div class="cover-emojis">🧁 🍸 🐆 🐆</div>
+      <div class="cover-rule2"></div>
+      <div class="cover-hint">tap to open &nbsp;✦</div>
+    </div>
+  </div>
+
+  <!-- ── SCENE 2: CAKE ── -->
+  <div id="scene-cake" class="scene">
+    <div class="cake-title">Make a Wish, Caroline ✨</div>
+    <div class="cake-sub">Cheers to 21 exquisite years</div>
+
+    <div class="cake-wrap">
+      <div class="cake">
+        <div style="position:relative;">
+          <div class="candles-wrap" id="candlesWrap"></div>
+          <div class="cake-tier tier-1">
+            <div class="tier-top-bar"></div>
+            <div class="tier-dots">
+              <div class="tier-dot"></div><div class="tier-dot"></div><div class="tier-dot"></div>
+            </div>
+            <div class="tier-ribbon"></div>
+            <div class="tier-shadow"></div>
+          </div>
+        </div>
+        <div class="cake-tier tier-2">
+          <div class="tier-top-bar"></div>
+          <div class="tier-dots">
+            <div class="tier-dot"></div><div class="tier-dot"></div><div class="tier-dot"></div>
+            <div class="tier-dot"></div><div class="tier-dot"></div>
+          </div>
+          <div class="tier-ribbon"></div>
+          <div class="tier-shadow"></div>
+        </div>
+        <div class="cake-tier tier-3">
+          <div class="tier-top-bar"></div>
+          <div class="tier-dots">
+            <div class="tier-dot"></div><div class="tier-dot"></div><div class="tier-dot"></div>
+            <div class="tier-dot"></div><div class="tier-dot"></div><div class="tier-dot"></div>
+            <div class="tier-dot"></div>
+          </div>
+          <div class="tier-ribbon"></div>
+          <div class="tier-shadow"></div>
+        </div>
+      </div>
+      <div class="cake-plate"></div>
+    </div>
+
+    <br>
+    <button class="blow-btn" id="blowBtn" onclick="blowOutCandles()">💨 &nbsp;Blow Out the Candles</button>
+  </div>
+
+  <!-- ── SCENE 3: HEART COLLAGE ── -->
+  <div id="scene-collage" class="scene">
+    <div class="collage-title">21 Reasons I Love Caroline</div>
+    <div class="collage-sub">click each photo to reveal ✦</div>
+    <div class="collage-hint">tap a photo to flip it</div>
+    <div class="heart-grid" id="heartGrid"></div>
+    <button class="back-btn" onclick="showScene('scene-cake')">← Back to Cake</button>
+  </div>
+
+</div>
+
+<script>
+
+
+// ── SCENE SWITCHER ──────────────────────────────
+function showScene(id) {
+  document.querySelectorAll('.scene').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function openCard() {
+  buildDigitCandles();
+  showScene('scene-cake');
+}
+
+// ══ "21" PIXEL-FONT CANDLE DIGITS ══
+// 3-wide × 5-tall grid — 1 = candle, 0 = empty
+const DIGIT_2 = [
+  [1,1,1],
+  [0,0,1],
+  [1,1,1],
+  [1,0,0],
+  [1,1,1],
+];
+const DIGIT_1 = [
+  [0,1,0],
+  [1,1,0],
+  [0,1,0],
+  [0,1,0],
+  [1,1,1],
+];
+
+let candleCount = 0;
+
+function buildDigitCandles() {
+  const wrap = document.getElementById('candlesWrap');
+  wrap.innerHTML = '';
+  candleCount = 0;
+
+  [DIGIT_2, DIGIT_1].forEach(digitMap => {
+    const group = document.createElement('div');
+    group.className = 'digit-group';
+
+    digitMap.forEach(row => {
+      row.forEach(cell => {
+        const slot = document.createElement('div');
+        slot.className = 'candle-slot';
+        if (cell) {
+          const idx = candleCount++;
+          slot.innerHTML = `
+            <div class="candle">
+              <div class="flame" id="flame-${idx}"></div>
+              <div class="smoke" id="smoke-${idx}"></div>
+              <div class="candle-wick"></div>
+              <div class="candle-body"></div>
+            </div>`;
+        }
+        group.appendChild(slot);
+      });
+    });
+    wrap.appendChild(group);
+  });
+}
+
+// ── BLOW OUT ────────────────────────────────────
+function blowOutCandles() {
+  document.getElementById('blowBtn').disabled = true;
+  launchConfetti();
+  let delay = 0;
+  for (let i = 0; i < candleCount; i++) {
+    setTimeout((idx) => {
+      const fl = document.getElementById('flame-' + idx);
+      const sm = document.getElementById('smoke-' + idx);
+      if (fl) fl.classList.add('out');
+      if (sm) { sm.classList.add('show'); setTimeout(() => sm.classList.remove('show'), 1500); }
+    }, delay, i);
+    delay += 65 + Math.random() * 50;
+  }
+  setTimeout(() => { buildHeartGrid(); showScene('scene-collage'); }, delay + 1100);
+}
+
+// ── CONFETTI ────────────────────────────────────
+function launchConfetti() {
+  const colors = ['#c0161e','#8b0000','#c9a84c','#f0d080','#ffffff','#ede4cc','#5c3800'];
+  for (let i = 0; i < 90; i++) {
+    const el = document.createElement('div');
+    el.className = 'confetti-piece';
+    el.style.cssText = `
+      left:${25+Math.random()*50}vw; top:38vh;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      --dx:${(Math.random()-.5)*65}vw; --dy:${-28-Math.random()*65}vh;
+      animation-delay:${Math.random()*.4}s;
+      animation-duration:${1.5+Math.random()}s;
+      border-radius:${Math.random()>.5?'50%':'2px'};`;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 3200);
+  }
+}
+
+// ── HEART GRID ──────────────────────────────────
+const HEART_MASK = [
+  [0,1,1,0,1,1,0],
+  [1,1,1,1,1,1,1],
+  [1,1,1,1,1,1,1],
+  [0,1,1,1,1,1,0],
+  [0,0,1,1,1,0,0],
+];
+const EXTRA_ROW = [0,0,0,1,0,0,0];
+const ALL_ROWS  = [...HEART_MASK, EXTRA_ROW];
+
+// ════════════════════════════════════════════════════
+//  ✏️  CUSTOMIZE YOUR 21 REASONS & PHOTO PATHS HERE
+// ════════════════════════════════════════════════════
+const reasons = [
+  { reason: "You're so beyond funny and you never fail to make me laugh", img: "photos/pic5.JPG" },
+  { reason: "You always know exactly what to say when I need it most 💬", img: "photos/pic8.JPG" },
+  { reason: "You've energy is contagious and we always match eachother 🌟", img: "photos/pic7.JPG" },
+  { reason: "Your kindness to literally everyone you meet 💗", img: "photos/pic14.JPG" },
+  { reason: "We can just rot together and still have the best time ", img: "photos/pic6.JPG" },
+  { reason: "You're a beast at dancing to bollywood music, the aunties love you! 💃", img: "photos/pic2.JPG" },
+  { reason: "You push your friends to be the best they can be and hold me accountable", img: "photos/pic11.JPG" },
+  { reason: "Your incredibly ball and sports knowledge, that's so entertaining to hear", img: "photos/pic15.JPG" },
+  { reason: "Matching mental illness and the time we ran 10 miles and planned it the night before ", img: "photos/pic21.JPG" },
+  { reason: "The time you came and cheered me on for the half marathon and pushed me to keep going", img: "photos/pic12.JPG" },
+  { reason: "You remember the little things that matter to people 🌸", img: "photos/pic9.JPG" },
+  { reason: "Your ability to turn any situation into a story worth telling and make it the funniest thing ever📖", img: "photos/pic17.JPG" },
+  { reason: "How you're always down for a spontaneous plan 🎉", img: "photos/pic10.JPG" },
+  { reason: "You're so caring and you're going to be the best nurse ever!", img: "photos/pic16.JPG" },
+  { reason: "The inside jokes only we understand 😂 (sorry for the wholefoods incident)", img: "photos/pic3.JPG" },
+  { reason: "How hard you work for everything you have and stay positive💪", img: "photos/pic20.JPG" },
+  { reason: "Literally the best person to get ready with", img: "photos/pic1.JPG" },
+  { reason: "You make me want to be a better friend 💖", img: "photos/pic4.JPG" },
+  { reason: "That birthday you planned for me — I still think about it 🎂", img: "photos/pic19.JPG" },
+  { reason: "You see the good in everyone, even when it's hard to find" , img: "photos/pic13.JPG" },
+  { reason: "Simply because being your friend is one of the best things in my life 🥂", img: "photos/pic18.JPG" },
+];
+
+function buildHeartGrid() {
+  const grid = document.getElementById('heartGrid');
+  grid.innerHTML = '';
+  let cardIndex = 0;
+  ALL_ROWS.forEach(row => {
+    row.forEach(cell => {
+      const div = document.createElement('div');
+      div.className = 'heart-cell' + (cell ? '' : ' empty');
+      if (cell && cardIndex < 21) {
+        const data = reasons[cardIndex];
+        const num  = cardIndex + 1;
+        div.innerHTML = `
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="card-face card-front">
+              ${data.img
+                ? `<img src="${data.img}" alt="Photo ${num}" loading="lazy">`
+                : `<div class="photo-placeholder">📷</div>`}
+              <div class="photo-num">${num}</div>
+            </div>
+            <div class="card-face card-back">
+              <div class="reason-num">#${num}</div>
+              <div class="reason-text">${data.reason}</div>
+            </div>
+          </div>`;
+        cardIndex++;
+      }
+      grid.appendChild(div);
+    });
+  });
+}
+</script>
+</body>
+</html>
